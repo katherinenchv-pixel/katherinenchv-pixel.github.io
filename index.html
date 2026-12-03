@@ -739,6 +739,18 @@ document.getElementById('top').innerHTML=h;
  const c=p.querySelector('.pcopy');p.classList.add('ok');c.textContent='Copied ✓';setTimeout(()=>{p.classList.remove('ok');c.textContent='Copy'},1800)};
  document.addEventListener('click',e=>{const p=e.target.closest('.promo');if(!p)return;e.preventDefault();e.stopPropagation();copy(p)},true);
  document.addEventListener('keydown',e=>{const p=e.target.closest&&e.target.closest('.promo');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();copy(p)}})})();
+
+/* Safari / iPhone: video inside a 3D-transformed screen is drawn unclipped, so draw its frames on a canvas that follows the transform */
+(function(){const ua=navigator.userAgent,safari=/iP(hone|ad|od)/.test(ua)||(/Safari/.test(ua)&&!/Chrome|CriOS|Chromium|Edg|FxiOS|Android/.test(ua));if(!safari&&!/forcecanvas/.test(location.search))return;
+ document.querySelectorAll('.scr').forEach(sc=>{sc.querySelectorAll(':scope > video').forEach(v=>{
+  const cv=document.createElement('canvas');cv.className='vcanvas';cv.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1';
+  const box=v.parentElement;if(getComputedStyle(box).position==='static')box.style.position='relative';box.appendChild(cv);
+  v.style.opacity='0.01';const ctx=cv.getContext('2d');
+  const draw=()=>{if(v.readyState>=2&&v.videoWidth){const r=v.getBoundingClientRect(),w=v.offsetWidth,h=v.offsetHeight;if(cv.width!==w*2){cv.width=w*2;cv.height=h*2}
+   cv.style.left=v.offsetLeft+'px';cv.style.top=v.offsetTop+'px';cv.style.width=w+'px';cv.style.height=h+'px';
+   const vr=v.videoWidth/v.videoHeight,cr=w/h;let sw=v.videoWidth,sh=v.videoHeight,sx=0,sy=0;if(vr>cr){sw=sh*cr;sx=(v.videoWidth-sw)/2}else{sh=sw/cr;sy=(v.videoHeight-sh)/2}
+   ctx.drawImage(v,sx,sy,sw,sh,0,0,cv.width,cv.height)}
+   requestAnimationFrame(draw)};requestAnimationFrame(draw)})})})();
 /* skills row: counter, name, pulsing arrows, a one-time nudge so people see it scrolls */
 (function(){const g=document.getElementById('lgrid');if(!g)return;const n=document.getElementById('lcn'),t=document.getElementById('lct'),nm=document.getElementById('lcname'),B=[...document.querySelectorAll('.lwrap .lbtn')],NB=[...document.querySelectorAll('.lnb')],TB=[...document.querySelectorAll('#ltabs button')],gest=document.querySelector('.lgest');
  const step=d=>{const v=vis();const c=v[0];const w=c?c.getBoundingClientRect().width+22:420;g.scrollBy({left:d*w,behavior:'smooth'})};NB.forEach(b=>b.addEventListener('click',()=>step(+b.dataset.d)));
