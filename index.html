@@ -624,11 +624,6 @@ const P=[
   pitch:'A silver word behind your head, cards on your words and charts behind you. The look of our most-sold reels.',
   steps:['Send your talking-head clip and a few sentences about it.','Pick the word behind your head, or let Claude choose.','Approve the stills. Claude renders the reel with sound.'],
   cards:[['Word behind the head','silver, on your key word'],['Cards on your words','appear on the word you say']]},
- {id:'rib',grp:'simple',name:'Ribbon Talking Head',h:'A glass ribbon <em>around you.</em>',word:'RIBBON',price:'$20',url:G+'premium-reels-template-claude-skill',bundle:1,scr:'claude',bg:'#828282',bg2:'#010101',fg:'#f2f1ee',w1:'rgba(255,255,255,.85)',w2:'rgba(255,255,255,.06)',
-  pitch:'A glass spiral ribbon behind the speaker, cream cards behind the head and abstract glass scenes in between.',
-  steps:['Send your clip, chest-up or full figure.','Choose the theme: violet, lime or your colour.','Approve the stills. Claude renders with the sounds.'],
-  cmd:'/ribbon-reels make a reel from talk.mp4, violet theme',
-  cards:[['Glass ribbon','wraps behind the speaker'],['Abstract glass scenes','between your phrases']]},
  {id:'glow',grp:'simple',name:'Real Estate Glow Caption',h:'Captions <em>that glow.</em>',word:'GLOW',price:'$20',url:G+'real-estate-reels-ai-claude-skill-glow-captions',scr:'dash',dash:'glow-caption-reels',bg:'#4e3922',bg2:'#403022',fg:'#f6efe6',w1:'rgba(255,240,225,.85)',w2:'rgba(255,240,225,.06)',
   pitch:'Glowing sky-blue captions, listing cards behind the agent, dark-glass dashboards on the spoken words.',
   steps:['Send a listing clip and the listing photos.','Pick scenes on the dashboard that opens by itself.','Approve the stills, then render.'],
@@ -666,7 +661,11 @@ const P=[
   pitch:'3D words, infographics on the word and a glass ribbon around the speaker, mixed in one ad reel.',
   steps:['Send your clip or a HeyGen presenter.','Tick scenes on the dashboard that opens by itself.','Approve the stills, then render the ad.'],
   cards:[['3D opening','words on a ring'],['Bank balance + clock','behind the speaker']]},
-];
+ {id:'rib',grp:'simple',name:'Ribbon Talking Head',h:'A glass ribbon <em>around you.</em>',word:'RIBBON',price:'$20',url:G+'premium-reels-template-claude-skill',bundle:1,scr:'claude',bg:'#828282',bg2:'#010101',fg:'#f2f1ee',w1:'rgba(255,255,255,.85)',w2:'rgba(255,255,255,.06)',
+  pitch:'A glass spiral ribbon behind the speaker, cream cards behind the head and abstract glass scenes in between.',
+  steps:['Send your clip, chest-up or full figure.','Choose the theme: violet, lime or your colour.','Approve the stills. Claude renders with the sounds.'],
+  cmd:'/ribbon-reels make a reel from talk.mp4, violet theme',
+  cards:[['Glass ribbon','wraps behind the speaker'],['Abstract glass scenes','between your phrases']]}];
 const A=[
  {q:'What do I need?',k:['need','require','setup','install','plan','subscription'],a:'Claude Code on a paid Claude plan (the Code tab of the Claude app or a terminal), Python 3, ffmpeg and Google Chrome. Every skill has a setup check, and Claude installs what is missing with you.'},
  {q:'Do I need an editing app?',k:['after effects','premiere','davinci','capcut','software'],a:'No. Claude builds every frame from code and renders a normal MP4 with sound. You never open a timeline. If you are an editor and want more control, you can connect an MCP to your editing app for full control and customisation.'},
@@ -985,8 +984,9 @@ fit();addEventListener('resize',fit);
 if(location.hash){const t=document.querySelector(location.hash);if(t)requestAnimationFrame(()=>t.scrollIntoView())}
 const vplay=v=>{const p=v.play();if(p)p.catch(()=>v.addEventListener('canplay',()=>{if(v.dataset.vis==='1')v.play().catch(()=>{})},{once:true}))};
 const vload=v=>{if(!v.src){if(v.dataset.poster&&!v.poster)v.poster=v.dataset.poster;v.muted=true;v.autoplay=true;v.src=v.dataset.src}};
-const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;clearTimeout(v._u);if(e.isIntersecting){v.dataset.vis='1';vload(v);vplay(v)}else{v.dataset.vis='0';v.pause();v._u=setTimeout(()=>{if(v.dataset.vis!=='1'&&v.getAttribute('src')){v.removeAttribute('src');v.load()}},4000)}}),{rootMargin:'350px 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;clearTimeout(v._u);if(e.isIntersecting){v.dataset.vis='1';vload(v);vplay(v)}else{v.dataset.vis='0';v.pause();v._u=setTimeout(()=>{if(v.dataset.vis!=='1'&&v.getAttribute('src')){v.removeAttribute('src');v.load()}},20000)}}),{rootMargin:'350px 0px'});
 document.querySelectorAll('video[data-src]').forEach(v=>io.observe(v));
+{const pio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;pio.unobserve(e.target);e.target.querySelectorAll('video[data-poster]').forEach(v=>{if(!v.poster)v.poster=v.dataset.poster})}),{rootMargin:'900px 0px'});document.querySelectorAll('.lcard,.lgrid').forEach(x=>pio.observe(x))}
 /* hero phone: load at once, retry until it plays */
 const kick=()=>{document.querySelectorAll('video').forEach(v=>{if(v.src&&v.paused&&(v.classList.contains('herov')||v.dataset.vis==='1'))v.play().catch(()=>{})})};['touchstart','touchend','pointerdown','click','keydown'].forEach(ev=>addEventListener(ev,kick,{passive:true}));addEventListener('scroll',()=>{clearTimeout(window.__kt);window.__kt=setTimeout(kick,120)},{passive:true});
 document.querySelectorAll('.hero video').forEach(v=>{v.muted=true;const go=()=>v.play().catch(()=>{});go();['loadedmetadata','loadeddata','canplay'].forEach(ev=>v.addEventListener(ev,go,{once:true}));let n=0;const t=setInterval(()=>{if(!v.paused||++n>30)clearInterval(t);else go()},300)});
