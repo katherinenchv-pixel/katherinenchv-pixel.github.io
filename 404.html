@@ -543,7 +543,7 @@ footer{background:#0a0a0b;color:#8b8a87;font-size:13px;padding:40px 28px 60px;te
 @media (max-width:700px){.pseg{flex-direction:row!important}.pseg button[data-m=one]{flex:0 0 92px!important;padding:10px 8px!important}.pseg button[data-m=one] b{font-size:15px!important;line-height:1.15}.pseg button[data-m=one] small{font-size:10px!important}
 .pseg button[data-m=bundle]{padding:10px 8px 4px!important}.pseg button[data-m=bundle] b{font-size:19px!important}.pseg .lim{font-size:8.5px!important;padding:3px 6px!important}
 .fan{height:70px!important;margin:8px auto 0!important}.fn{width:56px!important;border-radius:7px!important}.fn2{left:calc(50% - 58px)!important}.fn3{left:calc(50% + 2px)!important}.fn1{left:0!important}.fn4{right:0!important}}.pseg{background:none!important;border:0!important;padding:0!important}.pseg button[data-m=bundle],.pseg button[data-m=bundle].on{background:none!important;color:#fff!important;padding:0!important;cursor:default}.pseg .lim{background:#fff!important;color:#0e0e10!important}.fan{margin:14px auto 0!important}@media (max-width:700px){.fan{height:104px!important;margin:12px auto 0!important}.fn{width:92px!important;border-radius:10px!important}.fn2{left:calc(50% - 95px)!important}.fn3{left:calc(50% + 3px)!important}}.pseg button[data-m=bundle]{width:100%!important;flex:1 1 100%!important}.fn1{transform:translateY(-50%) rotateY(34deg) rotateZ(-7deg) scale(.9)!important}.fn4{transform:translateY(-50%) rotateY(-34deg) rotateZ(7deg) scale(.9)!important}
-@media (max-width:700px){.fan{height:100px!important}.fn{width:74px!important;border-radius:8px!important}.fn2{left:calc(50% - 77px)!important}.fn3{left:calc(50% + 3px)!important}.fn1{left:2px!important}.fn4{right:2px!important}}.singles{margin:56px 0 18px;font-size:clamp(30px,4vw,48px);font-weight:600;letter-spacing:-.04em;line-height:1;color:#f2f1ee}.singles em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.02em;opacity:.8;margin-left:6px}.singles{padding:0 28px}@media (min-width:701px){.singles{padding-left:max(28px,var(--padl,28px))}}.inner>img.ph{-webkit-transform:translate3d(0,0,2px);transform:translate3d(0,0,2px);z-index:3}.vcanvas{-webkit-transform:translateZ(0);transform:translateZ(0)}.hero .grbadge{padding:0!important;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.scr[data-q=hands]{border-radius:186px}nav.trk{display:none!important}.hero::before{content:'';position:absolute;left:-20%;top:-20%;width:140%;height:140%;z-index:-1;pointer-events:none;background:radial-gradient(32% 42% at 50% 45%,rgba(255,255,255,.85) 0%,rgba(255,255,255,.35) 40%,rgba(255,255,255,0) 72%);animation:heroSpot 11s ease-in-out infinite alternate}
+@media (max-width:700px){.fan{height:100px!important}.fn{width:74px!important;border-radius:8px!important}.fn2{left:calc(50% - 77px)!important}.fn3{left:calc(50% + 3px)!important}.fn1{left:2px!important}.fn4{right:2px!important}}.singles{margin:56px 0 18px;font-size:clamp(30px,4vw,48px);font-weight:600;letter-spacing:-.04em;line-height:1;color:#f2f1ee}.singles em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.02em;opacity:.8;margin-left:6px}.singles{padding:0 28px}@media (min-width:701px){.singles{padding-left:max(28px,var(--padl,28px))}}.inner>img.ph{-webkit-transform:translate3d(0,0,2px);transform:translate3d(0,0,2px);z-index:3}.vcanvas{-webkit-transform:translateZ(0);transform:translateZ(0)}.hero .grbadge{padding:0!important;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.scr[data-q=hands]{border-radius:55px}nav.trk{display:none!important}.hero::before{content:'';position:absolute;left:-20%;top:-20%;width:140%;height:140%;z-index:-1;pointer-events:none;background:radial-gradient(32% 42% at 50% 45%,rgba(255,255,255,.85) 0%,rgba(255,255,255,.35) 40%,rgba(255,255,255,0) 72%);animation:heroSpot 11s ease-in-out infinite alternate}
 .hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.45) 49%,rgba(255,255,255,0) 60%);background-size:260% 100%;background-repeat:no-repeat;animation:heroBeam 7s ease-in-out infinite}
 @keyframes heroSpot{0%{transform:translate(-22%,4%)}50%{transform:translate(4%,-6%)}100%{transform:translate(24%,5%)}}
 @keyframes heroBeam{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
@@ -560,6 +560,16 @@ html:not(.hset) .hero .stagewrap,html:not(.hset) .hero .hr{opacity:0;animation:h
 .lib2 .lmon .flowc{height:auto!important}.lib2 .lmon .fslide{position:relative}
 .lib2 .singles+.fchips{margin-bottom:18px}
 @media (max-width:980px){.lib2{padding-top:70px}.lib2 .ltop{grid-template-columns:minmax(0,1fr)}.lib2 .ltop .fan{height:104px!important}.lib2 .ltop .fn{width:92px!important;border-radius:10px!important}.lib2 .ltop .fn2{left:calc(50% - 95px)!important}}
+/* 04.12 phones: lighter hero + CSS ribbon */
+.silkcss{display:flex;align-items:center;width:100%;overflow:visible;pointer-events:none}
+.silk:has(.silkcss),.silk2:has(.silkcss){filter:none!important}
+.silkcss .slkband{width:100%;height:var(--bw);background:#fff;overflow:hidden;display:flex;align-items:center;box-shadow:0 14px 22px rgba(0,0,0,.3)}
+.silkcss .slktrk{display:flex;flex:none;animation:silkmv 40s linear infinite}
+.silkcss .slku{display:inline-flex;align-items:center;flex:none;padding:0 calc(var(--bw)*.5);gap:calc(var(--bw)*.55)}
+.silkcss b{font:600 calc(var(--bw)*.31)/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.16em;color:#3d3d42;white-space:nowrap}
+.silkcss i{display:block;width:calc(var(--bw)*.45);height:calc(var(--bw)*.51);background:#3d3d42;-webkit-mask:url(logo_horse.png) center/contain no-repeat;mask:url(logo_horse.png) center/contain no-repeat}
+@keyframes silkmv{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (pointer:coarse),(max-width:979px){.hero .glass{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(255,255,255,.66))!important}.hero::after{animation:none!important;background-position:50% 0!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><symbol id="st" viewBox="0 0 24 24"><path fill="#d97757" d="M12 1.5l1.6 7.1 5.6-4.7-3.3 6.5 7.1-.1-6.6 2.7 5.3 4.8-6.9-1.7.6 7.2L12 16.7l-3.4 6.6.6-7.2-6.9 1.7 5.3-4.8L1 10.3l7.1.1L4.8 3.9l5.6 4.7z"/></symbol></svg>
 
@@ -934,7 +944,7 @@ function m3d(w,h,q){const src=[[0,0],[w,0],[w,h],[0,h]],A=[],b=[];for(let i=0;i<
 function grow(q,px){const cx=q.reduce((a,p)=>a+p[0],0)/4,cy=q.reduce((a,p)=>a+p[1],0)/4;return q.map(([x,y])=>{const dx=x-cx,dy=y-cy,l=Math.hypot(dx,dy);return[x+dx/l*px,y+dy/l*px]})}
 document.querySelectorAll('.scr').forEach(el=>{const k=el.dataset.q,s=S[k],q=grow(s.q,k==='hands'?0:12);
  const w=Math.hypot(q[1][0]-q[0][0],q[1][1]-q[0][1]),hh=Math.hypot(q[3][0]-q[0][0],q[3][1]-q[0][1]);
- const W=k==='hero'?w*2:1200,H=k==='hero'?hh*2:Math.round(1200*hh/w);el.style.width=W+'px';el.style.height=H+'px';el.style.transform=m3d(W,H,q)});
+ const W=k==='hero'?w*2:k==='hands'?Math.round(w):1200,H=k==='hero'?hh*2:k==='hands'?Math.round(hh):Math.round(1200*hh/w);el.style.width=W+'px';el.style.height=H+'px';el.style.transform=m3d(W,H,q)});
 function fit(){document.querySelectorAll('.stage').forEach(st=>{const s=S[st.dataset.k],k=st.clientWidth/s.w,i=st.querySelector('.inner');if(st.dataset.k==='hands'){const z=1.22,hero=st.closest('.hero'),hr=hero.getBoundingClientRect(),sr=st.getBoundingClientRect(),sc=hr.width/hero.offsetWidth||1,cx=(s.q[0][0]+s.q[1][0])/2*k*z,dx=((hr.left+hr.width/2)-sr.left)/sc-cx;const ty=-(z-1)*st.clientHeight*.75;i.style.transform=`translate(${dx}px,${ty}px) scale(${k*z})`;const sv=st.querySelector('.scr').getBoundingClientRect(),err=((hr.left+hr.width/2)-(sv.left+sv.width/2))/sc;i.style.transform=`translate(${dx+err}px,${ty}px) scale(${k*z})`;const gl=[...st.querySelectorAll('.glass')];gl.forEach(g=>g.style.translate=`${dx+err+(z-1)*st.clientWidth/2}px 0`);const c=(sv.left+sv.width/2)+err*sc,bx=dx+err+(z-1)*st.clientWidth/2;[[0,1],[2,3]].forEach(([a,b])=>{const L=gl[a],R=gl[b];if(!L||!R)return;const l=L.getBoundingClientRect(),r=R.getBoundingClientRect(),mx=((c-l.right)-(r.left-c))/sc,my=(r.top-l.top)/sc;L.style.translate=`${bx+mx}px ${my}px`})}else i.style.transform=`scale(${k})`})}
 addEventListener('load',()=>fit());setTimeout(()=>fit(),400);setTimeout(()=>fit(),1500);
 /* show the hero only once fonts and the hands photo are in, so nothing slides into place */
@@ -957,8 +967,9 @@ document.querySelectorAll('.hero video').forEach(v=>{v.muted=true;const go=()=>v
 <script type="module">
 /* Silk ribbon divider, built like the approved Ribbon Reels ribbon: a real 3D band in three.js with a physical satin material
    (sheen + clearcoat) lit by a studio environment. It twists along its length, flows slowly, and carries our logo woven in. */
-import * as THREE from 'three';
-import { RoomEnvironment } from './js/RoomEnvironment.js';
+const MOBQ=matchMedia('(pointer:coarse)').matches||innerWidth<980;
+let THREE,RoomEnvironment;
+function cssSilk(cv){const box=cv.parentNode,H=cv.clientHeight||84,bw=Math.round(Math.min(84,Math.max(46,H*0.5))),u='<span class="slku"><b>EIGHT SENSES STUDIO</b><i></i></span>';const d=document.createElement('div');d.className='silkcss';d.style.height=H+'px';d.style.setProperty('--bw',bw+'px');d.innerHTML='<div class="slkband"><div class="slktrk">'+u.repeat(8)+'</div></div>';cv.replaceWith(d)}
 function initSilk(cv){let run=false;try{
  const MOB=matchMedia('(pointer:coarse)').matches||innerWidth<980;const R=new THREE.WebGLRenderer({canvas:cv,antialias:!MOB,alpha:true,powerPreference:MOB?'low-power':'default'});const PR=()=>{const k=cv.clientWidth?cv.getBoundingClientRect().width/cv.clientWidth:1;return Math.max(1,Math.min(2,devicePixelRatio*Math.min(1,k)))};R.setPixelRatio(PR());cv.addEventListener('webglcontextlost',e=>{e.preventDefault();run=false;cv.style.display='none'});R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.NoToneMapping;
  const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),0.04).texture;
@@ -1000,6 +1011,7 @@ function initSilk(cv){let run=false;try{
  new IntersectionObserver(es=>{const on=es[0].isIntersecting;if(still){build(0);R.render(scene,cam);return}if(on&&!run){run=true;requestAnimationFrame(frame)}else if(!on)run=false},{rootMargin:'100px'}).observe(cv);
  build(0);R.render(scene,cam);
 }catch(e){cv.style.display='none'}}
-document.querySelectorAll('canvas.silkc').forEach(initSilk);
+if(MOBQ)document.querySelectorAll('canvas.silkc').forEach(cssSilk);
+else{THREE=await import('three');({RoomEnvironment}=await import('./js/RoomEnvironment.js'));document.querySelectorAll('canvas.silkc').forEach(initSilk)}
 </script>
 </body></html>
