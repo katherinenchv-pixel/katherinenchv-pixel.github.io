@@ -556,10 +556,12 @@ html:not(.hset) .hero .stagewrap,html:not(.hset) .hero .hr{opacity:0;animation:h
 .lib2 .ltop .fn{width:138px!important;border-radius:13px!important}
 .lib2 .ltop .fn1{left:0!important}.lib2 .ltop .fn4{right:0!important}
 .lib2 .ltop .fn2{left:calc(50% - 141px)!important}.lib2 .ltop .fn3{left:calc(50% + 3px)!important}
-.lib2 .lmon.mon{padding:0;background:none}
+.lib2 .lmon.mon{padding:0;background:none;position:relative}
+.lib2 .mprice{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);z-index:5;display:inline-flex;align-items:baseline;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(14,14,16,.88);border:1px solid rgba(255,255,255,.22);color:#f2f1ee;text-decoration:none;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.lib2 .mprice s{font-size:18px;opacity:.55}.lib2 .mprice b{font-size:26px;font-weight:600;letter-spacing:-.03em}.lib2 .mprice span{font-size:13px;opacity:.75}
 .lib2 .lmon .flowc{height:auto!important}.lib2 .lmon .fslide{position:relative}
 .lib2 .singles+.fchips{margin-bottom:18px}
-@media (max-width:980px){.lib2{padding-top:70px}.lib2 .ltop{grid-template-columns:minmax(0,1fr)}.lib2 .ltop .lmon{order:-1;margin:-10px -28px 0}.lib2 .ltop .fan{height:104px!important}.lib2 .ltop .fn{width:92px!important;border-radius:10px!important}.lib2 .ltop .fn2{left:calc(50% - 95px)!important}}
+@media (max-width:980px){.lib2{padding-top:54px}.lib2 .head{gap:12px}.lib2 .ltop{margin-top:4px;grid-template-columns:minmax(0,1fr)}.lib2 .ltop .lmon{order:-1;margin:2px -28px 0;position:relative;z-index:0}.lib2 .head{position:relative;z-index:2}.lib2 .mprice{gap:7px;padding:7px 13px}.lib2 .mprice s{font-size:13px}.lib2 .mprice b{font-size:18px}.lib2 .mprice span{font-size:11px}.lib2 .ltop .fan{height:104px!important}.lib2 .ltop .fn{width:92px!important;border-radius:10px!important}.lib2 .ltop .fn2{left:calc(50% - 95px)!important}}
 /* 04.12 phones: lighter hero + CSS ribbon */
 .silkcss{display:flex;align-items:center;width:100%;overflow:visible;pointer-events:none}
 .silk:has(.silkcss),.silk2:has(.silkcss){filter:none!important}
@@ -681,6 +683,7 @@ const DESK=[
  {ph:'re3d',label:'Showreel',word:'',scr:'flow',dash:'ai-ad-reels-pro',id:'ads',vid:'m_show',cmd:'/ai-ad-reels-pro make my reel'}];
 const SILK=`<div class="silk" aria-hidden="true"><canvas id="silkc" class="silkc"></canvas></div>`;
 const MONITOR=`<div class="mon lmon">
+ <a class="mprice" href="${G}ai-video-editing-bundle-claude-skills?wanted=true" target="_blank" rel="noopener"><s>$20</s><b>$12.25</b><span>per skill in the bundle</span></a>
  <div class="flowc" id="flowc" tabindex="0" aria-roledescription="carousel" aria-label="Our desk setups">
   ${DESK.map((p,i)=>`<div class="fslide" data-i="${i}"><div class="fstg">${p.word?`<div class="word">${p.word}</div>`:''}<div class="fcrop">${stage(p.ph,screenHTML(p))}</div></div></div>`).join('')}
  </div>
@@ -693,7 +696,7 @@ const LIB2=`
 <section class="lib2 dk" id="library2" aria-label="Library of skills">
  <div class="head"><h2>The library of skills.<br><em>Choose what fits you best.</em></h2><p>Every skill, its scenes and its price. Tap a filter to see the skills for your kind of video.</p></div>
  <div class="ltop">
- <div class="paypick" id="offer"><p>How much do you want to pay per skill?</p>
+ <div class="paypick" id="offer">
   <div class="pseg" role="radiogroup"><button type="button" data-m="bundle" class="on" role="radio" aria-checked="true"><i class="lim">Christmas price — until 24.12</i><b>Bundle · $49</b><small>4 skills · $12.25 each</small><span class="fan"><span class="fn fn1"><img src="th/rib.jpg" alt="Ribbon Talking Head" loading="lazy"></span><span class="fn fn2"><img src="th/dyn.jpg" alt="Real Estate Dynamic Caption" loading="lazy"></span><span class="fn fn3"><img src="th/wbh.jpg" alt="Word Behind the Head" loading="lazy"></span><span class="fn fn4"><img src="th/vox.jpg" alt="Vox Style Collage" loading="lazy"></span></span></button></div>
   <div class="storecta"><a class="pillbtn gbtn storebtn bunbtn" href="${G}ai-video-editing-bundle-claude-skills?wanted=true" target="_blank" rel="noopener"><img class="gwm" src="gumroad.svg" alt="Gumroad"><span class="gt">Get 4 skills · $49 →</span></a><a class="storelink" href="https://eightsensesmedia.gumroad.com" target="_blank" rel="noopener">Visit our Gumroad store →</a></div>
   <div class="incl"><span>Every skill includes</span><i>Dashboard library</i><i>PDF guide</i><i>Fonts, sounds, camera moves</i><i>Updates</i><i>Commercial use</i></div>
