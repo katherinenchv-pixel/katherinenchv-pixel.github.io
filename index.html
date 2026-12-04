@@ -573,6 +573,29 @@ html:not(.hset) .hero .stagewrap,html:not(.hset) .hero .hr{opacity:0;animation:h
 .silkcss i{display:block;width:calc(var(--bw)*.45);height:calc(var(--bw)*.51);background:#3d3d42;-webkit-mask:url(logo_horse.png) center/contain no-repeat;mask:url(logo_horse.png) center/contain no-repeat}
 @keyframes silkmv{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @media (pointer:coarse),(max-width:979px){.hero .glass{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(255,255,255,.66))!important}.hero::after{animation:none!important;background-position:50% 0!important}}
+/* 04.12 bundle deal: $20 -> $12.25 slider, countdown to 24.12, then Bundle $49 */
+.deal{display:block;text-align:left;color:#f2f1ee}
+.deal .dl1{display:block;font-size:22px;letter-spacing:-.03em;font-weight:500;line-height:1.15}
+.deal .dl1 strong{font-size:40px;font-weight:600;letter-spacing:-.05em;color:#d6f56a}
+.deal .dsl{display:block;margin:14px 0 4px}
+.deal .dtr{position:relative;display:block;height:6px;border-radius:6px;background:rgba(255,255,255,.14)}
+.deal .dfl{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:6px;background:linear-gradient(90deg,rgba(214,245,106,.25),#d6f56a);transition:width 1.6s cubic-bezier(.6,0,.2,1) .3s}
+.deal .dkn{position:absolute;top:50%;left:0;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(214,245,106,.28),0 4px 12px rgba(0,0,0,.5);transition:left 1.6s cubic-bezier(.6,0,.2,1) .3s}
+.deal .dlb{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px}
+.deal .dold{position:relative;text-decoration:none;font-size:20px;opacity:.6}
+.deal .dold i{position:absolute;left:-3px;right:-3px;top:54%;height:2px;background:#f2f1ee;transform:scaleX(0) rotate(-8deg);transform-origin:left center;transition:transform .5s ease .5s}
+.deal .dnew{font-size:20px;font-weight:600;color:#d6f56a;opacity:.35;transition:opacity .5s ease 1.6s}
+.deal.go .dfl{width:100%}.deal.go .dkn{left:100%}.deal.go .dold i{transform:scaleX(1) rotate(-8deg)}.deal.go .dnew{opacity:1}
+.deal .dcd{display:flex;align-items:center;gap:8px;margin:18px 0 2px;flex-wrap:nowrap}
+.deal .dtag{display:inline-block;margin:0 4px 0 0;white-space:nowrap;font-family:inherit;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#fff;color:#0e0e10;padding:5px 9px;border-radius:999px;margin-right:4px}
+.deal .dbox{display:inline-flex;flex-direction:column;align-items:center;min-width:48px;padding:6px 6px 5px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
+.deal .dbox b{display:block;font-size:20px!important;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.deal .dbox small{font-size:9.5px!important;opacity:.6;text-transform:uppercase;letter-spacing:.06em}
+.deal .dbun{display:block;margin-top:18px;font-size:18px;letter-spacing:-.02em;opacity:.85}
+.deal .dbun strong{font-size:26px;font-weight:600}.deal .dbun small{font-size:15px!important;opacity:.7}
+.lib2 .lnav{display:none!important}
+@media (max-width:700px){.lib2 .fchips{gap:6px;padding:0 20px}.lib2 .fchips button{font-size:12.5px;padding:7px 11px}}
+@media (max-width:700px){.deal .dl1{font-size:19px}.deal .dl1 strong{font-size:34px}.deal .dcd{gap:5px}.deal .dcd .dtag{font-size:9px;padding:4px 7px;letter-spacing:.05em;margin-right:2px}.deal .dbox{min-width:0;flex:1 1 0;padding:4px 2px 3px;border-radius:8px}.deal .dbox b{font-size:16px!important}.deal .dbox small{font-size:7.5px!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><symbol id="st" viewBox="0 0 24 24"><path fill="#d97757" d="M12 1.5l1.6 7.1 5.6-4.7-3.3 6.5 7.1-.1-6.6 2.7 5.3 4.8-6.9-1.7.6 7.2L12 16.7l-3.4 6.6.6-7.2-6.9 1.7 5.3-4.8L1 10.3l7.1.1L4.8 3.9l5.6 4.7z"/></symbol></svg>
 
@@ -698,7 +721,7 @@ const LIB2=`
  <div class="head"><h2>The library of skills.<br><em>Choose what fits you best.</em></h2><p>Every skill, its scenes and its price. Tap a filter to see the skills for your kind of video.</p></div>
  <div class="ltop">
  <div class="paypick" id="offer">
-  <div class="pseg" role="radiogroup"><button type="button" data-m="bundle" class="on" role="radio" aria-checked="true"><i class="lim">Christmas price — until 24.12</i><b>Bundle · $49</b><span class="pps">You pay <strong>$12.25</strong> per skill <s>$20</s></span><small>4 skills in the bundle</small><span class="fan"><span class="fn fn1"><img src="th/rib.jpg" alt="Ribbon Talking Head" loading="lazy"></span><span class="fn fn2"><img src="th/dyn.jpg" alt="Real Estate Dynamic Caption" loading="lazy"></span><span class="fn fn3"><img src="th/wbh.jpg" alt="Word Behind the Head" loading="lazy"></span><span class="fn fn4"><img src="th/vox.jpg" alt="Vox Style Collage" loading="lazy"></span></span></button></div>
+  <div class="pseg" role="radiogroup"><button type="button" data-m="bundle" class="on" role="radio" aria-checked="true"><span class="deal"><span class="dl1">Get the skills for <strong>$12.25</strong> per skill</span><span class="dsl" aria-hidden="true"><span class="dtr"><i class="dfl"></i><i class="dkn"></i></span><span class="dlb"><s class="dold">$20<i></i></s><b class="dnew">$12.25</b></span></span><span class="dcd"><span class="dtag">Only until 24.12</span><span class="dbox"><b data-cd="d">00</b><small>days</small></span><span class="dbox"><b data-cd="h">00</b><small>hours</small></span><span class="dbox"><b data-cd="m">00</b><small>min</small></span><span class="dbox"><b data-cd="s">00</b><small>sec</small></span></span></span><span class="fan"><span class="fn fn1"><img src="th/rib.jpg" alt="Ribbon Talking Head" loading="lazy"></span><span class="fn fn2"><img src="th/dyn.jpg" alt="Real Estate Dynamic Caption" loading="lazy"></span><span class="fn fn3"><img src="th/wbh.jpg" alt="Word Behind the Head" loading="lazy"></span><span class="fn fn4"><img src="th/vox.jpg" alt="Vox Style Collage" loading="lazy"></span></span></button></div>
   <div class="storecta"><a class="pillbtn gbtn storebtn bunbtn" href="${G}ai-video-editing-bundle-claude-skills?wanted=true" target="_blank" rel="noopener"><img class="gwm" src="gumroad.svg" alt="Gumroad"><span class="gt">Get 4 skills · $49 →</span></a><a class="storelink" href="https://eightsensesmedia.gumroad.com" target="_blank" rel="noopener">Visit our Gumroad store →</a></div>
   <div class="incl"><span>Every skill includes</span><i>Dashboard library</i><i>PDF guide</i><i>Fonts, sounds, camera moves</i><i>Updates</i><i>Commercial use</i></div>
   </div>
@@ -951,6 +974,9 @@ document.querySelectorAll('.scr').forEach(el=>{const k=el.dataset.q,s=S[k],q=gro
  const W=k==='hero'?w*2:k==='hands'?Math.round(w):1200,H=k==='hero'?hh*2:k==='hands'?Math.round(hh):Math.round(1200*hh/w);el.style.width=W+'px';el.style.height=H+'px';el.style.transform=m3d(W,H,q)});
 function fit(){document.querySelectorAll('.stage').forEach(st=>{const s=S[st.dataset.k],k=st.clientWidth/s.w,i=st.querySelector('.inner');if(st.dataset.k==='hands'){const z=1.22,hero=st.closest('.hero'),hr=hero.getBoundingClientRect(),sr=st.getBoundingClientRect(),sc=hr.width/hero.offsetWidth||1,cx=(s.q[0][0]+s.q[1][0])/2*k*z,dx=((hr.left+hr.width/2)-sr.left)/sc-cx;const ty=-(z-1)*st.clientHeight*.75;i.style.transform=`translate(${dx}px,${ty}px) scale(${k*z})`;const sv=st.querySelector('.scr').getBoundingClientRect(),err=((hr.left+hr.width/2)-(sv.left+sv.width/2))/sc;i.style.transform=`translate(${dx+err}px,${ty}px) scale(${k*z})`;const gl=[...st.querySelectorAll('.glass')];gl.forEach(g=>g.style.translate=`${dx+err+(z-1)*st.clientWidth/2}px 0`);const c=(sv.left+sv.width/2)+err*sc,bx=dx+err+(z-1)*st.clientWidth/2;[[0,1],[2,3]].forEach(([a,b])=>{const L=gl[a],R=gl[b];if(!L||!R)return;const l=L.getBoundingClientRect(),r=R.getBoundingClientRect(),mx=((c-l.right)-(r.left-c))/sc,my=(r.top-l.top)/sc;L.style.translate=`${bx+mx}px ${my}px`})}else i.style.transform=`scale(${k})`})}
 addEventListener('load',()=>fit());setTimeout(()=>fit(),400);setTimeout(()=>fit(),1500);
+(function(){const d=document.querySelector('.deal');if(!d)return;const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){d.classList.add('go');io.disconnect()}},{threshold:.4});io.observe(d);
+ const end=Date.parse('2026-12-25T00:00:00+01:00'),el=k=>d.querySelector('[data-cd='+k+']'),E={d:el('d'),h:el('h'),m:el('m'),s:el('s')},p=n=>String(n).padStart(2,'0');
+ const t=()=>{let r=Math.max(0,Math.floor((end-Date.now())/1000));E.d.textContent=p(Math.floor(r/86400));r%=86400;E.h.textContent=p(Math.floor(r/3600));r%=3600;E.m.textContent=p(Math.floor(r/60));E.s.textContent=p(r%60)};t();setInterval(t,1000)})();
 (function(){const m=document.querySelector('.lmon'),sl=m&&m.querySelector('.fslide');if(!sl)return;const f=()=>m.style.setProperty('--ms',(sl.offsetWidth/522).toFixed(3));f();addEventListener('resize',f);addEventListener('load',f)})();
 /* show the hero only once fonts and the hands photo are in, so nothing slides into place */
 (function(){const im=document.querySelector('.stage[data-k=hands] img.ph'),done=()=>{if(document.documentElement.classList.contains('hset'))return;dispatchEvent(new Event('resize'));requestAnimationFrame(()=>document.documentElement.classList.add('hset'))};
